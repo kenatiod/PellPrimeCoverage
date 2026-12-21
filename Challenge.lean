@@ -41,14 +41,18 @@ theorem smooth_neighbors_iff (S : Finset ℕ) (P m : ℕ)
         ∃ n : ℕ, 0 < n ∧ n ≤ (P+1)/2 ∧
           (f^n).x = 2*(m : ℤ)+1 ∧ (f^n).y.natAbs ∈ Nat.factoredNumbers S := by sorry
 
-/-- Q need only contain the odd prime divisors of yₙ outside D. -/
+/-- Each image is an odd prime outside D whose first positive occurrence is d.
+Q may also contain other elements. -/
 theorem divisor_matching {D : ℤ} (f : Pell.Solution₁ D)
     (hx : 1 < f.x) (hy : 0 < f.y) (ho : Odd f.x)
     (n : ℕ) (hn : 0 < n) (Q : Finset ℕ)
     (hs : ∀ q : ℕ, q.Prime → q ≠ 2 → ¬ ((q : ℤ) ∣ D) →
       (q : ℤ) ∣ (f^n).y → q ∈ Q) :
     ∃ g : ↥(n.divisors.erase 1) → ↥Q, Function.Injective g ∧
-      ∀ d, d.val ∣ (((g d).val : ℤ) - jacobiSym D (g d).val).toNat / 2 := by sorry
+      ∀ d, (g d).val.Prime ∧ (g d).val ≠ 2 ∧ ¬ (((g d).val : ℤ) ∣ D) ∧
+        ((g d).val : ℤ) ∣ (f^d.val).y ∧
+        (∀ e : ℕ, 0 < e → e < d.val → ¬ (((g d).val : ℤ) ∣ (f^e).y)) ∧
+        d.val ∣ (((g d).val : ℤ) - jacobiSym D (g d).val).toNat / 2 := by sorry
 
 theorem divisor_count {D : ℤ} (f : Pell.Solution₁ D)
     (hx : 1 < f.x) (hy : 0 < f.y) (ho : Odd f.x)

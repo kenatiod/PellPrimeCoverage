@@ -27,15 +27,30 @@ theorem smooth_neighbors_iff (S : Finset ℕ) (P m : ℕ)
           (f^n).x = 2*(m : ℤ)+1 ∧ (f^n).y.natAbs ∈ Nat.factoredNumbers S := by
   exact lehmer_smooth_neighbors_iff S P m h2 hP
 
-/-- Q need only contain the odd prime divisors of yₙ outside D. -/
+/-- Each image is an odd prime outside D whose first positive occurrence is d.
+Q may also contain other elements. -/
 theorem divisor_matching {D : ℤ} (f : Pell.Solution₁ D)
     (hx : 1 < f.x) (hy : 0 < f.y) (ho : Odd f.x)
     (n : ℕ) (hn : 0 < n) (Q : Finset ℕ)
     (hs : ∀ q : ℕ, q.Prime → q ≠ 2 → ¬ ((q : ℤ) ∣ D) →
       (q : ℤ) ∣ (f^n).y → q ∈ Q) :
     ∃ g : ↥(n.divisors.erase 1) → ↥Q, Function.Injective g ∧
-      ∀ d, d.val ∣ (((g d).val : ℤ) - jacobiSym D (g d).val).toNat / 2 := by
-  exact unconditional_divisor_capacity_matching f hx hy ho n Q hs
+      ∀ d, (g d).val.Prime ∧ (g d).val ≠ 2 ∧ ¬ (((g d).val : ℤ) ∣ D) ∧
+        ((g d).val : ℤ) ∣ (f^d.val).y ∧
+        (∀ e : ℕ, 0 < e → e < d.val → ¬ (((g d).val : ℤ) ∣ (f^e).y)) ∧
+        d.val ∣ (((g d).val : ℤ) - jacobiSym D (g d).val).toNat / 2 := by
+  have hprim : ∀ d ∈ IndexBounds.nontrivialDivisors n,
+      ∃ q, IndexBounds.UnramifiedPrimitive f d q := by
+    intro d hd
+    have hmem := Finset.mem_erase.mp hd
+    have hpos := Nat.pos_of_mem_divisors hmem.2
+    exact unramified_primitive_every_index f hx hy ho d (by omega)
+  obtain ⟨g, hg, hw⟩ := IndexBounds.divisor_prime_assignment f n Q hs hprim
+  refine ⟨g, hg, ?_⟩
+  intro d
+  have hhalf := primitive_rank_dvd_half_order f (hw d)
+  obtain ⟨_, hp, h2, hD, hd, hfirst⟩ := hw d
+  exact ⟨hp, h2, hD, hd, hfirst, hhalf⟩
 
 theorem divisor_count {D : ℤ} (f : Pell.Solution₁ D)
     (hx : 1 < f.x) (hy : 0 < f.y) (ho : Odd f.x)

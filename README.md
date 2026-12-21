@@ -29,7 +29,7 @@ All names below belong to `PrimeComplete.PalomarPell`. The [general proofs](Prim
 * **`primitive`** specializes Carmichael's primitive-divisor theory. For any Pell unit with $x>1$, $y>0$ and odd $x$, at every $n>1$ an odd prime outside $D$ divides $y_n$ and none of $y_1,\ldots,y_{n-1}$. The base may itself be a power. The proof in [CarmichaelPell](PrimeComplete/Track2/CarmichaelPell.lean) reduces to squarefree indices. For a squarefree composite index, absence of a primitive divisor would bound a Möbius quotient above by $n$. A cyclotomic lower bound makes it strictly larger.
 * **`smooth_neighbors_iff`** gives both directions of Lehmer's characterization. For a finite allowed set $S$ containing 2 and bounded by $P$, positive $S$-smooth neighbors correspond to fundamental Pell powers with parameter $2δ$, squarefree $S$-smooth $δ≠2$, $x_n=2m+1$, $|y_n|$ smooth and $1≤n≤⌊(P+1)/2⌋$. This formulation retains the half-order bound even for $P<5$. The [normalization](PrimeComplete/Track2/LehmerNormalization.lean) permits even $δ$, so this index can differ from the original squarefree index.
 * **`rank_of_apparition`** characterizes a positive rank $r_q$ by $q∣y_j$ exactly when $r_q∣j$, including $j=0$. For an odd prime $q$ outside $D$, put $N_q=q-(D/q)$, where $(D/q)$ is the Legendre symbol. Then $r_q∣N_q/2$. This statement has no positivity or fundamentality requirement on the base.
-* **`divisor_matching`** assigns every divisor $d>1$ of a positive index $n$ to a distinct prime $q$ in $Q$ with $d∣N_q/2$. The primitive prime at $d$ divides $y_n$ and has rank $d$, so two different divisors cannot demand the same prime.
+* **`divisor_matching`** gives an injection from the divisors $d>1$ of a positive index $n$ into $Q$. Each image $q$ is an odd prime with $q∤D$, $q∣y_d$ and $q∤y_e$ for every $0<e<d$. Thus its rank is exactly $d$. The statement also gives $d∣N_q/2$. The set $Q$ may contain extra elements, even composites. To construct the injection, apply `primitive` at each $d$. Since $d∣n$, the chosen prime divides $y_n$ and external smoothness places it in $Q$. Distinct first occurrences force distinct primes.
 * **`divisor_count`** gives $τ(n)-1≤|Q|$, with $τ$ the number of positive divisors. **`index_bound`** gives $n≤⌊(P+1)/2⌋$ when $n>1$ and $P$ bounds $Q$. These three matching and bound results use the base hypotheses of `primitive` and external smoothness. None needs coverage.
 
 ### Signs and parity
@@ -43,9 +43,9 @@ Write a split as $a u^2+1=b v^2$, with $D=ab$. The associated unit has coordinat
 
 ### Simultaneous character constraints
 
-* **`odd_index_characters`** requires a single nonzero binary vector for the split of the squarefree parameter. It satisfies the rows at the parameter primes, with a zero row at 2, and the rows for all required external primes with $4∣N_q$. This uses coverage at an odd index with odd $x_n$.
+* **`odd_index_characters`** requires the existence of a common nonzero binary vector for a fundamental unit of a product of distinct primes. It satisfies the rows at the parameter primes, with a zero row at 2, and the rows for all required external primes with $4∣N_q$. This uses coverage at an odd index with odd $x_n$.
 * **`split_characters`** uses test primes $q≡1$ modulo 4. At primes dividing the predecessor we have $bv^2≡1$. At primes dividing the successor we have $(-a)u^2≡1$. Raising each congruence to $(q-1)/4$ constrains the parity of the prime exponents on the opposite side. Each side must use the same exponent vector at all its test primes. Test primes are disjoint from the support they test.
-* **`row_obstruction`** rules out a nonzero natural number supported on the specified primes if selected rows sum to zero in every support column and to one in the target. It imposes no upper bound on exponents.
+* **`row_obstruction`** uses disjoint sets of support primes and test primes, with each test prime congruent to 1 modulo 4. If the test rows sum to zero in every support column and to one in the target, no positive integer $v$ supported on the specified primes satisfies $cv^2≡1$ at every test prime. It imposes no upper bound on exponents.
 
 ## A worked exclusion
 
@@ -74,7 +74,7 @@ possibilities. The theorem **`enumeration`** checks the six literal lists, prove
 | `evenBase` | 54 | `even_base` forces even fundamental $x$ without any coverage or index assumption. |
 | `additionalOdd` | 53 | `exclude_additional` excludes odd indices with odd $x_n$ and coverage. |
 | `indexOne` | 18 | `exclude_index_one` excludes an odd fundamental $x$ with coverage and external smoothness. The proof handles the split and all prime assignments internally. |
-| `remaining` | 273 | The enumeration includes these parameters. The tests leave their index-one cases unresolved. |
+| `remaining` | 273 | The enumeration includes these parameters. No index-one exclusion is asserted for this list. |
 
 At index one a pair has odd fundamental $x=2m+1$. Thus the first five families exclude **325** parameters at that index. The residual 273 are a measure of the tests' reach. Membership supplies no evidence of a solution. The general problem of smooth fundamental units at index one and the general smooth-triple case remain open here. These theorems do not establish termination of A141399.
 

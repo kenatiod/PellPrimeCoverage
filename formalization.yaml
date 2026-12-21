@@ -1,0 +1,217 @@
+version: "v0.4"
+project:
+  name: "Pell indices, smooth neighbors and prime coverage"
+  description: >-
+    Which powers of a Pell unit yield consecutive integers whose product has
+    exactly the first r primes as its prime divisors? We formalize a
+    specialization of Carmichael’s primitive divisor theorem for positive Pell
+    units with odd first coordinate and a version of Lehmer’s characterization
+    of smooth neighbors. For such a unit with parameter D, let Q contain every
+    odd prime that divides the second coordinate of its nth power but does not
+    divide D. We match each divisor d > 1 of n to a distinct prime in Q. We
+    bound the rank of apparition and use a quadratic character to constrain the
+    power of two dividing n. For a fundamental unit of a squarefree parameter,
+    a pair occurs at an even index exactly when its successor is a square. We
+    also derive simultaneous fourth-power constraints on prime exponents. Among
+    the squarefree divisors of the product of the first thirteen primes,
+    exactly 598 omit at most three odd primes. Under the conditions for a
+    prime-complete pair of order 13, the tests exclude every positive index for
+    61 parameters and index one for 325 in all. These tests leave 273
+    parameters unresolved. A separate proof already excludes all such pairs at
+    order 13.
+  authors: ["Ken Clements"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Ken Clements"]
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D09", "11B39", "11A15", "11N25", "03B35"]
+sources:
+  - title: "On the Numerical Factors of the Arithmetic Forms αⁿ ± βⁿ"
+    authors: ["R. D. Carmichael"]
+    id: "https://doi.org/10.2307/1967798"
+    type: paper
+    location: "Annals of Mathematics (2) 15 (1913–1914), 49–70. See also the preceding part, 30–48, DOI 10.2307/1967797."
+    relationship: adapts
+    note: "Classical primitive-divisor theory for Lucas sequences. The formal statement concerns the y-coordinates of powers of a positive Pell unit with odd x, and requires an odd prime outside D at every index greater than one."
+  - title: "On a problem of Størmer"
+    authors: ["D. H. Lehmer"]
+    id: "https://doi.org/10.1215/ijm/1256067456"
+    type: paper
+    location: "Illinois Journal of Mathematics 8 (1964), 57–79, Theorem 1."
+    relationship: adapts
+    note: "Smooth neighbors in the even-parameter normalization. We prove both directions and use the half-order bound even for P below 5."
+  - title: "A Simple Proof of Carmichael’s Theorem on Primitive Divisors"
+    authors: ["Minoru Yabuta"]
+    id: "https://doi.org/10.1080/00150517.2001.12428701"
+    type: paper
+    location: "The Fibonacci Quarterly 39(5) (2001), 439–443."
+    relationship: background
+    note: "Background on the classical Lucas-sequence result and exceptional indices."
+  - title: "OEIS A141399"
+    id: "https://oeis.org/A141399"
+    type: other
+    relationship: background
+    note: "Motivation for requiring every prime up to the largest prime divisor of a consecutive product. No assertion about eventual termination is assumed."
+related_formalizations:
+  - id: "https://github.com/kenatiod/PrimeCompleteLean/tree/5cb0e3ede06ba622bd71c506cac5826425000e68/challenge"
+    relationship: adapts
+    note: "The Clements-led Pell development, proof assembly and enumeration. This repository contains its full standalone proof sources, ported to public Lean modules."
+  - id: "https://github.com/kenatiod/PrimeCompleteLean/blob/76f1e99fc9ad14f87866232191f4bea4fdb9dc0a/PrimeComplete/OEIS/A141399Kernel.lean"
+    relationship: other
+    note: "Separate Pell and sieve classification through order 13. It is context for the demonstration and is not imported."
+status:
+  scope: >-
+    Fourteen general theorems, an exhaustive enumeration and five family
+    theorems. The six explicit lists partition the stated narrow family.
+    The 325 exclusions concern index one, with stronger conclusions in four
+    families. The 273 residual parameters have no existence or optimality
+    assertion. The bound does not control the size of the fundamental unit.
+    The general smooth-triple and index-one problems remain open here.
+    The counts of proof holes below exclude the 20 intentional statement
+    holes in Challenge. The permitted foundational axioms are propext,
+    Classical.choice and Quot.sound. There are no additional axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: manual
+      models: []
+      framework: "n/a"
+      tool_setup: "Ken Clements originated and directed the prime-complete product research program, selected the questions and scope, coordinated experiments and reviewed the proposed results with the AI systems."
+    - method: agent
+      models: ["ChatGPT (OpenAI, GPT-6)"]
+      framework: "ChatGPT and Codex"
+      tool_setup: "Mathematical development, Lean implementation, certificate generators, proof assembly, compiler-guided revisions, comparison checks and publication drafting under Clements’ direction."
+    - method: copilot
+      models: ["Claude (Anthropic, including Opus 5.5)"]
+      framework: "Claude"
+      tool_setup: "Mathematical discussion, review of statements and proof sources, independent arithmetic recomputation and suggestions for the parity split and two-adic theorem. Claude relied on supplied logs for the kernel runs."
+  spend_usd: "not tracked"
+  notes: "Human-directed collaboration. Exact model versions across all earlier exchanges and total resource costs were not recorded. Lean checks the generated arithmetic witnesses with kernel reduction."
+fidelity:
+  divergences: >-
+    The Carmichael result is specialized to Pell powers with x > 1, y > 0
+    and x odd. The Lehmer result uses 2δ with δ squarefree and different
+    from 2, and has bound floor((P+1)/2) in place of the classical maximum
+    with 3. Its index may differ from the original squarefree index.
+    No general Lucas theorem, unconditional closure of A141399, or proof
+    that the displayed tests are complete decision procedures is claimed.
+review:
+  status: self-assessed
+  reviewers: ["Ken Clements (project direction and internal review)", "Claude (AI-assisted mathematical and source review)"]
+  notes: >-
+    Claude reviewed the draft statements and the complete pre-port Solution,
+    checked the partition and source correspondence, and recomputed the matrix
+    classifications. Claude also reviewed the publication edition at commit
+    0e429a2. After removing comments, module headers and visibility markers,
+    Claude matched all 18 Lean files to the verified pre-port sources. Claude
+    compared the documentation with that commit and checked the cited DOIs.
+    Claude relied on the logs and did not build the project or run Comparator
+    or the kernels. This is internal review.
+    No independent peer review, registry acceptance or final maintainer approval
+    of the publication snapshot is claimed.
+alignment:
+  namespace: "PrimeComplete.PalomarPell"
+  statements:
+    - source: "Carmichael specialization"
+      lean: "PrimeComplete.PalomarPell.primitive"
+      module: "PrimeComplete.Track2.General"
+      status: "adapted"
+      note: "Every index above one has an odd primitive prime outside D for a Pell base with x > 1, y > 0 and odd x."
+    - source: "Lehmer, Theorem 1"
+      lean: "PrimeComplete.PalomarPell.smooth_neighbors_iff"
+      module: "PrimeComplete.Track2.General"
+      status: "adapted"
+      note: "Positive S-smooth neighbors correspond in both directions to bounded powers of fundamental solutions for parameter 2δ, with smooth absolute y."
+    - source: "Divisor matching"
+      lean: "PrimeComplete.PalomarPell.divisor_matching"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "The divisors of n greater than one inject into Q, with each divisor dividing its assigned half-order."
+    - source: "Divisor count"
+      lean: "PrimeComplete.PalomarPell.divisor_count"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "At a positive index the number of divisors other than one is at most the size of Q."
+    - source: "Index bound"
+      lean: "PrimeComplete.PalomarPell.index_bound"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "For n greater than one, an upper bound P on Q forces n ≤ floor((P+1)/2)."
+    - source: "Rank of apparition"
+      lean: "PrimeComplete.PalomarPell.rank_of_apparition"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "At an odd prime outside D the indices of divisibility are exactly the multiples of a positive divisor of the half-order."
+    - source: "Half-order sign"
+      lean: "PrimeComplete.PalomarPell.half_order"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "For a split the half-order power is the scalar Jacobi symbol of b with zero second coordinate."
+    - source: "Two-adic index"
+      lean: "PrimeComplete.PalomarPell.two_adic_index"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "With negative successor character and coverage, each power of two dividing the half-order divides n."
+    - source: "Parity of Pell powers"
+      lean: "PrimeComplete.PalomarPell.parity"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "Odd x at odd index forces odd base x. Even base x for a pair forces a doubled index and a square successor."
+    - source: "Square-successor criterion"
+      lean: "PrimeComplete.PalomarPell.even_index_iff_square"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "For the fundamental unit of a squarefree parameter, a positive pair index is even exactly when m+1 is a square."
+    - source: "Smooth triples"
+      lean: "PrimeComplete.PalomarPell.smooth_triple_iff"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "For t greater than one, smoothness of t²−1 and t² is equivalent to smoothness of t−1, t and t+1."
+    - source: "Simultaneous quadratic characters"
+      lean: "PrimeComplete.PalomarPell.odd_index_characters"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "An odd-index pair with coverage forces a nonzero common vector for the internal and selected external rows."
+    - source: "Support-restricted characters"
+      lean: "PrimeComplete.PalomarPell.split_characters"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "The split imposes simultaneous fourth-power constraints on the exponent parities of v and u with targets b and −a."
+    - source: "Row-sum obstruction"
+      lean: "PrimeComplete.PalomarPell.row_obstruction"
+      module: "PrimeComplete.Track2.General"
+      status: "proved"
+      note: "A row sum with every support column zero and target one rules out every supported nonzero natural number satisfying the congruences."
+    - source: "Narrow family at order 13"
+      lean: "PrimeComplete.PalomarPell.enumeration"
+      module: "PrimeComplete.Track2.Count"
+      status: "proved"
+      note: "The six lists have the stated lengths, contain no repeated D and exhaust the squarefree divisors of 41# missing at most three odd primes."
+    - source: "All positive indices"
+      lean: "PrimeComplete.PalomarPell.exclude_all"
+      module: "PrimeComplete.Track2.Families"
+      status: "proved"
+      note: "The 61 allIndices parameters exclude every positive index with external smoothness and coverage."
+    - source: "Baseline odd indices"
+      lean: "PrimeComplete.PalomarPell.exclude_baseline"
+      module: "PrimeComplete.Track2.Families"
+      status: "proved"
+      note: "The 139 baselineOdd parameters exclude odd indices with odd x at that index and coverage."
+    - source: "Even fundamental coordinate"
+      lean: "PrimeComplete.PalomarPell.even_base"
+      module: "PrimeComplete.Track2.Families"
+      status: "proved"
+      note: "The 54 evenBase parameters force even fundamental x without any coverage hypothesis."
+    - source: "Additional odd indices"
+      lean: "PrimeComplete.PalomarPell.exclude_additional"
+      module: "PrimeComplete.Track2.Families"
+      status: "proved"
+      note: "The 53 additionalOdd parameters exclude odd indices with odd x at that index and coverage."
+    - source: "Fourth-power exclusions"
+      lean: "PrimeComplete.PalomarPell.exclude_index_one"
+      module: "PrimeComplete.Track2.Families"
+      status: "proved"
+      note: "The 18 indexOne parameters exclude an odd fundamental x with coverage and external smoothness. No assignment premise is needed."
+acknowledgements: "Lean and Mathlib contributors, the Comparator, NanoDa and con-ron developers, Palomar template maintainers, OEIS contributors, OpenAI ChatGPT and Anthropic Claude."

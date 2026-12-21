@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PrimeComplete.PalomarPell.primitive",
+    "PrimeComplete.PalomarPell.smooth_neighbors_iff",
+    "PrimeComplete.PalomarPell.divisor_matching",
+    "PrimeComplete.PalomarPell.divisor_count",
+    "PrimeComplete.PalomarPell.index_bound",
+    "PrimeComplete.PalomarPell.rank_of_apparition",
+    "PrimeComplete.PalomarPell.half_order",
+    "PrimeComplete.PalomarPell.two_adic_index",
+    "PrimeComplete.PalomarPell.parity",
+    "PrimeComplete.PalomarPell.even_index_iff_square",
+    "PrimeComplete.PalomarPell.smooth_triple_iff",
+    "PrimeComplete.PalomarPell.odd_index_characters",
+    "PrimeComplete.PalomarPell.split_characters",
+    "PrimeComplete.PalomarPell.row_obstruction",
+    "PrimeComplete.PalomarPell.enumeration",
+    "PrimeComplete.PalomarPell.exclude_all",
+    "PrimeComplete.PalomarPell.exclude_baseline",
+    "PrimeComplete.PalomarPell.even_base",
+    "PrimeComplete.PalomarPell.exclude_additional",
+    "PrimeComplete.PalomarPell.exclude_index_one"
+  ],
+  "definition_names": [
+    "PrimeComplete.PalomarPell.allIndices",
+    "PrimeComplete.PalomarPell.baselineOdd",
+    "PrimeComplete.PalomarPell.evenBase",
+    "PrimeComplete.PalomarPell.additionalOdd",
+    "PrimeComplete.PalomarPell.indexOne",
+    "PrimeComplete.PalomarPell.remaining"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

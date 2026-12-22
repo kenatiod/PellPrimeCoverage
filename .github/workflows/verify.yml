@@ -1,32 +1,20 @@
-name: Verify Pell publication
-on: [push, pull_request, workflow_dispatch]
+name: Preserve Pell publication v2
+on:
+  push:
+    branches: [maintenance/pin-publication-v2]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  verify:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 60
+  tag:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Prepare verifier
+      - name: Create only the historical v2 tag and verify its target
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if ! command -v bwrap; then
-            sudo apt-get update
-            sudo apt-get install -y bubblewrap
-          fi
-      - uses: leanprover/lean-action@v1
-        with:
-          build: false
-          lint: false
-          test: false
-      - run: bash scripts/verify.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pell-publication-logs
-          path: |
-            audit.log
-            comparator.log
+          set -eu
+          repo=kenatiod/PellPrimeCoverage
+          sha=689d6c60e30a03d1b7e85387571289ed8b888492
+          test "$GITHUB_REPOSITORY" = "$repo"
+          gh api --method POST "repos/$repo/git/refs" -f ref=refs/tags/v2 -f sha="$sha"
+          test "$(gh api "repos/$repo/git/ref/tags/v2" --jq .object.sha)" = "$sha"

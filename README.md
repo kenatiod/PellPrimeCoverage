@@ -59,7 +59,7 @@ Since $2∣n$, a prime of rank two must be available by the primitive-divisor re
 
 ## An exhaustive family at order 13
 
-The [enumeration proof](PrimeComplete/Track2/Count.lean) concerns divisors $D$ of $41\#=304250263527210$ missing at most three **odd** primes. Let $Q$ be the missing odd primes. Whether 2 divides $D$, together with $Q$, determines $D$ because the primorial is squarefree. Hence there are at most
+The [enumeration proof](PrimeComplete/Track2/Count.lean) concerns divisors $D$ of the primorial 41# = 304250263527210 missing at most three **odd** primes. Let $Q$ be the missing odd primes. Whether 2 divides $D$, together with $Q$, determines $D$ because the primorial is squarefree. Hence there are at most
 
 $$
 2\left(\binom{12}{0}+\binom{12}{1}+\binom{12}{2}+\binom{12}{3}\right)=598
